@@ -5,10 +5,17 @@ import orderRoutes from "./routes/orderRoutes.js";
 
 const app = express();
 app.use(cors({
-  origin: [
-    "https://crave-cart-five-gules.vercel.app",
-    "https://crave-cart-a5lym09dy-basamharini9-art.vercel.app"
-  ],
+  origin: (origin, callback) => {
+    if (
+      !origin ||
+      origin === "https://crave-cart-five-gules.vercel.app" ||
+      /^https:\/\/crave-cart-[a-z0-9-]+-basamharini9-art\.vercel\.app$/.test(origin)
+    ) {
+      callback(null, true);
+    } else {
+      callback(new Error("Not allowed by CORS"));
+    }
+  },
   methods: ["GET", "POST", "PUT", "PATCH", "DELETE"]
 }));
 app.use(express.json());
