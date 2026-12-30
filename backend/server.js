@@ -5,9 +5,11 @@ import orderRoutes from "./routes/orderRoutes.js";
 
 const app = express();
 app.use(cors({
-  origin: "https://crave-cart-umber.vercel.app",
-  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-  allowedHeaders: ["Content-Type"]
+  origin: [
+    "https://crave-cart-five-gules.vercel.app",
+    "https://crave-cart-a5lym09dy-basamharini9-art.vercel.app"
+  ],
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE"]
 }));
 app.use(express.json());
 
